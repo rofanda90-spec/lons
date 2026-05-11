@@ -1,0 +1,423 @@
+<footer class="site-footer">
+
+  <style>
+    @import url("https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap");
+
+    .site-footer {
+      direction: rtl;
+      font-family: "Tajawal", sans-serif;
+      background:
+        linear-gradient(
+          135deg,
+          #16110d 0%,
+          #2b2119 45%,
+          #4b3424 100%
+        );
+      color: #f5ead9;
+      padding: 65px 7% 30px;
+      margin-top: 80px;
+      position: relative;
+      overflow: hidden;
+      border-top: 1px solid rgba(232, 200, 154, 0.18);
+      box-shadow:
+        0 -10px 35px rgba(0, 0, 0, 0.18),
+        inset 0 1px 0 rgba(255,255,255,0.04);
+    }
+
+    .site-footer::before {
+      content: "";
+      position: absolute;
+      top: -120px;
+      left: -120px;
+      width: 260px;
+      height: 260px;
+      background: rgba(214, 169, 108, 0.08);
+      border-radius: 50%;
+      filter: blur(10px);
+    }
+
+    .site-footer::after {
+      content: "";
+      position: absolute;
+      bottom: -100px;
+      right: -80px;
+      width: 220px;
+      height: 220px;
+      background: rgba(255, 235, 205, 0.05);
+      border-radius: 50%;
+      filter: blur(10px);
+    }
+
+    .footer-container {
+      max-width: 1300px;
+      margin: auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 45px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .footer-box {
+      animation: fadeUp 0.7s ease;
+    }
+
+    .footer-logo {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .footer-logo-icon {
+      width: 58px;
+      height: 58px;
+      border-radius: 18px;
+      background:
+        linear-gradient(
+          135deg,
+          #f0d6ae,
+          #d2a36a
+        );
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+      color: #3a2416;
+      box-shadow:
+        0 10px 25px rgba(214, 169, 108, 0.22);
+    }
+
+    .footer-logo-text h2 {
+      font-size: 25px;
+      font-weight: 900;
+      color: #fff5e5;
+      margin-bottom: 3px;
+    }
+
+    .footer-logo-text span {
+      color: #d8bc92;
+      font-size: 14px;
+    }
+
+    .footer-desc {
+      color: #e8dbc7;
+      line-height: 2;
+      font-size: 15px;
+      margin-top: 10px;
+      max-width: 320px;
+    }
+
+    .footer-title {
+      font-size: 20px;
+      font-weight: 800;
+      margin-bottom: 22px;
+      color: #f4d1a2;
+      position: relative;
+      width: fit-content;
+    }
+
+    .footer-title::after {
+      content: "";
+      position: absolute;
+      bottom: -8px;
+      right: 0;
+      width: 55%;
+      height: 3px;
+      border-radius: 50px;
+      background: linear-gradient(to left, #d6a96c, transparent);
+    }
+
+    .footer-links {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .footer-links a {
+      color: #eadcc4;
+      text-decoration: none;
+      font-size: 15px;
+      transition: 0.3s ease;
+      width: fit-content;
+      position: relative;
+    }
+
+    .footer-links a::before {
+      content: "";
+      position: absolute;
+      bottom: -4px;
+      right: 0;
+      width: 0;
+      height: 2px;
+      background: #d6a96c;
+      transition: 0.3s ease;
+    }
+
+    .footer-links a:hover {
+      color: #ffffff;
+      transform: translateX(-4px);
+    }
+
+    .footer-links a:hover::before {
+      width: 100%;
+    }
+
+    .contact-info {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: #eadcc4;
+      font-size: 15px;
+      line-height: 1.7;
+    }
+
+    .contact-icon {
+      min-width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: rgba(255,255,255,0.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      color: #f3c98e;
+      border: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .social-links {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 20px;
+      flex-wrap: wrap;
+    }
+
+    .social-links a {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      background: rgba(255,255,255,0.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      color: #f7e4c4;
+      font-size: 18px;
+      transition: 0.35s ease;
+      border: 1px solid rgba(255,255,255,0.05);
+      backdrop-filter: blur(6px);
+    }
+
+    .social-links a:hover {
+      background: linear-gradient(135deg, #d6a96c, #b8854c);
+      color: #fff;
+      transform: translateY(-5px);
+      box-shadow: 0 12px 25px rgba(214, 169, 108, 0.25);
+    }
+
+    .footer-bottom {
+      position: relative;
+      z-index: 2;
+      max-width: 1300px;
+      margin: 45px auto 0;
+      padding-top: 22px;
+      border-top: 1px solid rgba(255,255,255,0.1);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .footer-copy {
+      color: #d8c6ab;
+      font-size: 14px;
+    }
+
+    .footer-note {
+      color: #bda88a;
+      font-size: 14px;
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(25px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (max-width: 768px) {
+      .site-footer {
+        padding: 55px 22px 28px;
+      }
+
+      .footer-container {
+        gap: 38px;
+      }
+
+      .footer-bottom {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .footer-logo {
+        justify-content: center;
+      }
+
+      .footer-desc {
+        max-width: 100%;
+        text-align: center;
+      }
+
+      .footer-title {
+        margin-inline: auto;
+      }
+
+      .footer-links {
+        align-items: center;
+      }
+
+      .contact-item {
+        align-items: flex-start;
+      }
+
+      .social-links {
+        justify-content: center;
+      }
+    }
+  </style>
+
+  <div class="footer-container">
+
+    <!-- معلومات المتجر -->
+    <div class="footer-box">
+
+      <div class="footer-logo">
+
+        <div class="footer-logo-icon">
+          🏡
+        </div>
+
+        <div class="footer-logo-text">
+          <h2>المنزل الراقي</h2>
+          <span>أناقة منزلية بتفاصيل فاخرة</span>
+        </div>
+
+      </div>
+
+      <p class="footer-desc">
+        متجر متخصص في تقديم المنتجات المنزلية الراقية
+        التي تجمع بين الجودة العالية، التصميم العصري،
+        واللمسات الفاخرة لمنح منزلك تجربة استثنائية.
+      </p>
+
+      <div class="social-links">
+        <a href="#" aria-label="Instagram">📷</a>
+        <a href="#" aria-label="Twitter">𝕏</a>
+        <a href="#" aria-label="TikTok">🎵</a>
+        <a href="#" aria-label="WhatsApp">💬</a>
+      </div>
+
+    </div>
+
+    <!-- روابط سريعة -->
+    <div class="footer-box">
+
+      <h3 class="footer-title">
+        روابط سريعة
+      </h3>
+
+      <div class="footer-links">
+        <a href="#">الرئيسية</a>
+        <a href="#">المنتجات</a>
+        <a href="#">الأقسام</a>
+        <a href="#">العروض الخاصة</a>
+        <a href="#">من نحن</a>
+        <a href="#">سياسة الاستبدال</a>
+      </div>
+
+    </div>
+
+    <!-- خدمة العملاء -->
+    <div class="footer-box">
+
+      <h3 class="footer-title">
+        خدمة العملاء
+      </h3>
+
+      <div class="footer-links">
+        <a href="#">الأسئلة الشائعة</a>
+        <a href="#">سياسة الشحن</a>
+        <a href="#">طرق الدفع</a>
+        <a href="#">تتبع الطلبات</a>
+        <a href="#">الشروط والأحكام</a>
+      </div>
+
+    </div>
+
+    <!-- التواصل -->
+    <div class="footer-box">
+
+      <h3 class="footer-title">
+        تواصل معنا
+      </h3>
+
+      <div class="contact-info">
+
+        <div class="contact-item">
+          <div class="contact-icon">📧</div>
+          <span>info@luxury-home.com</span>
+        </div>
+
+        <div class="contact-item">
+          <div class="contact-icon">📞</div>
+          <span>0500000000</span>
+        </div>
+
+        <div class="contact-item">
+          <div class="contact-icon">📍</div>
+          <span>المملكة العربية السعودية</span>
+        </div>
+
+        <div class="contact-item">
+          <div class="contact-icon">⏰</div>
+          <span>يومياً من 9 صباحاً حتى 11 مساءً</span>
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <div class="footer-bottom">
+
+    <div class="footer-copy">
+      جميع الحقوق محفوظة © 2026 - المنزل الراقي
+    </div>
+
+    <div class="footer-note">
+      صُمم بعناية ليمنحك تجربة تسوق راقية وفاخرة
+    </div>
+
+  </div>
+
+</footer>
+
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    console.log("تم تحميل الشريط السفلي بنجاح");
+  });
+</script>

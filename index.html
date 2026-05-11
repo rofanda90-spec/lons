@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>المنزل الراقي</title>
+
+  <style>
+    @import url("https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap");
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Tajawal", sans-serif;
+      background: #f5eadb;
+      color: #2b1b13;
+      overflow-x: hidden;
+    }
+
+    .hero {
+      position: relative;
+      min-height: 82vh;
+      display: flex;
+      align-items: center;
+      padding: 70px 25px;
+      overflow: hidden;
+      isolation: isolate;
+      background: #21150f;
+    }
+
+    .hero-video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: -3;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        90deg,
+        rgba(31, 21, 16, 0.92),
+        rgba(31, 21, 16, 0.72),
+        rgba(31, 21, 16, 0.35)
+      );
+      z-index: -2;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 20% 50%, rgba(213, 168, 111, 0.25), transparent 35%),
+        linear-gradient(to top, rgba(31, 21, 16, 0.55), transparent);
+      z-index: -1;
+    }
+
+    .hero-content {
+      width: 100%;
+      max-width: 1200px;
+      margin: auto;
+      color: #f8e8cf;
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-content span {
+      display: inline-block;
+      background: rgba(213, 168, 111, 0.18);
+      border: 1px solid rgba(213, 168, 111, 0.45);
+      color: #f3dfbd;
+      padding: 9px 18px;
+      border-radius: 50px;
+      margin-bottom: 20px;
+      font-weight: 800;
+      backdrop-filter: blur(8px);
+    }
+
+    .hero-content h2 {
+      font-size: clamp(34px, 6vw, 68px);
+      line-height: 1.25;
+      margin-bottom: 18px;
+      max-width: 760px;
+    }
+
+    .hero-content p {
+      font-size: 20px;
+      line-height: 1.9;
+      max-width: 680px;
+      color: #ead7bd;
+      margin-bottom: 28px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      text-decoration: none;
+      padding: 14px 28px;
+      border-radius: 16px;
+      font-weight: 900;
+      transition: 0.3s;
+      display: inline-block;
+    }
+
+    .btn-primary {
+      background: #d5a86f;
+      color: #21150f;
+    }
+
+    .btn-secondary {
+      background: rgba(255, 248, 238, 0.08);
+      color: #f8e8cf;
+      border: 1px solid #d5a86f;
+      backdrop-filter: blur(8px);
+    }
+
+    .btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+    }
+
+    .section {
+      padding: 75px 25px;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 45px;
+    }
+
+    .section-title span {
+      color: #9a6a3e;
+      font-weight: 900;
+    }
+
+    .section-title h2 {
+      font-size: 38px;
+      color: #2b1b13;
+      margin-top: 8px;
+    }
+
+    .features {
+      max-width: 1200px;
+      margin: auto;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .feature-card {
+      background: #fff8ee;
+      padding: 32px;
+      border-radius: 24px;
+      box-shadow: 0 12px 35px rgba(74, 47, 33, 0.1);
+      border: 1px solid rgba(154, 106, 62, 0.13);
+      transition: 0.3s;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-8px);
+    }
+
+    .feature-icon {
+      font-size: 42px;
+      margin-bottom: 15px;
+    }
+
+    .feature-card h3 {
+      font-size: 23px;
+      margin-bottom: 10px;
+    }
+
+    .feature-card p {
+      color: #654838;
+      line-height: 1.8;
+    }
+
+    .products {
+      background: linear-gradient(135deg, #f3e2c9, #fff8ee);
+    }
+
+    .product-grid {
+      max-width: 1200px;
+      margin: auto;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+    }
+
+    .product-card {
+      background: #fffaf2;
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 12px 35px rgba(74, 47, 33, 0.12);
+      transition: 0.3s;
+    }
+
+    .product-card:hover {
+      transform: translateY(-8px);
+    }
+
+    .product-img {
+      height: 210px;
+      background-size: cover;
+      background-position: center;
+    }
+
+    .product-info {
+      padding: 22px;
+    }
+
+    .product-info h3 {
+      font-size: 21px;
+      margin-bottom: 8px;
+    }
+
+    .product-info p {
+      color: #6d4b36;
+      margin-bottom: 14px;
+      line-height: 1.7;
+    }
+
+    .price {
+      color: #8a542e;
+      font-size: 22px;
+      font-weight: 900;
+      margin-bottom: 15px;
+    }
+
+    .add-btn {
+      width: 100%;
+      border: none;
+      padding: 12px;
+      background: linear-gradient(135deg, #3b2519, #8a542e);
+      color: #f8e8cf;
+      border-radius: 14px;
+      font-family: inherit;
+      font-weight: 900;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .add-btn:hover {
+      background: linear-gradient(135deg, #8a542e, #3b2519);
+    }
+
+    .about {
+      max-width: 1200px;
+      margin: auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .about-text h2 {
+      font-size: 40px;
+      margin-bottom: 18px;
+      color: #2b1b13;
+    }
+
+    .about-text p {
+      color: #5f4434;
+      line-height: 2;
+      font-size: 18px;
+      margin-bottom: 20px;
+    }
+
+    .about-image {
+      min-height: 430px;
+      border-radius: 30px;
+      background:
+        linear-gradient(rgba(31, 21, 16, 0.1), rgba(31, 21, 16, 0.15)),
+        url("https://images.unsplash.com/photo-1618220179428-22790b461013?auto=format&fit=crop&w=1200&q=80");
+      background-size: cover;
+      background-position: center;
+      box-shadow: 0 20px 40px rgba(74, 47, 33, 0.18);
+    }
+
+    .newsletter {
+      max-width: 900px;
+      margin: auto;
+      background: linear-gradient(135deg, #241711, #5c3a28);
+      color: #f8e8cf;
+      padding: 45px;
+      border-radius: 30px;
+      text-align: center;
+      box-shadow: 0 15px 40px rgba(31, 21, 16, 0.25);
+    }
+
+    .newsletter h2 {
+      font-size: 34px;
+      margin-bottom: 12px;
+    }
+
+    .newsletter p {
+      color: #e5caaa;
+      margin-bottom: 24px;
+      line-height: 1.8;
+    }
+
+    .newsletter-form {
+      display: flex;
+      gap: 12px;
+      background: #fff8ee;
+      padding: 8px;
+      border-radius: 18px;
+    }
+
+    .newsletter-form input {
+      flex: 1;
+      border: none;
+      outline: none;
+      padding: 13px;
+      font-family: inherit;
+      background: transparent;
+      font-size: 16px;
+    }
+
+    .newsletter-form button {
+      border: none;
+      background: #d5a86f;
+      color: #21150f;
+      padding: 13px 25px;
+      border-radius: 14px;
+      font-family: inherit;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    @media (max-width: 950px) {
+      .features,
+      .product-grid,
+      .about {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .hero::before {
+        background: rgba(31, 21, 16, 0.78);
+      }
+    }
+
+    @media (max-width: 650px) {
+      .features,
+      .product-grid,
+      .about {
+        grid-template-columns: 1fr;
+      }
+
+      .newsletter-form {
+        flex-direction: column;
+      }
+
+      .hero {
+        min-height: 72vh;
+      }
+
+      .hero-content p {
+        font-size: 17px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div id="header"></div>
+
+  <main>
+    <section class="hero">
+      <video class="hero-video" autoplay muted loop playsinline>
+        <source src="media/viod.mp4" type="video/mp4">
+      </video>
+
+      <div class="hero-content">
+        <span>تصاميم منزلية راقية</span>
+        <h2>اجعلي منزلك أكثر دفئًا وأناقة</h2>
+        <p>
+          في المنزل الراقي نوفر لك منتجات منزلية مختارة بعناية، تجمع بين
+          الجمال العملي، والخامة الفاخرة، واللمسة الخشبية الهادئة.
+        </p>
+
+        <div class="hero-buttons">
+          <a href="#products" class="btn btn-primary">تسوقي الآن</a>
+          <a href="#about" class="btn btn-secondary">اكتشفي المزيد</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-title">
+        <span>لماذا نحن؟</span>
+        <h2>مميزات المنزل الراقي</h2>
+      </div>
+
+      <div class="features">
+        <div class="feature-card">
+          <div class="feature-icon">🪵</div>
+          <h3>تصاميم خشبية دافئة</h3>
+          <p>ألوان وخامات مستوحاة من الديكور الخشبي الراقي لتناسب كل منزل.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">🚚</div>
+          <h3>توصيل سريع</h3>
+          <p>نوفر تجربة شراء سهلة وسريعة مع تغليف آمن للمنتجات.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">✨</div>
+          <h3>اختيارات فاخرة</h3>
+          <p>منتجات عملية وجميلة تضيف لمسة راقية لكل غرفة.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section products" id="products">
+      <div class="section-title">
+        <span>منتجاتنا</span>
+        <h2>الأكثر طلبًا</h2>
+      </div>
+
+      <div class="product-grid">
+        <div class="product-card">
+          <div class="product-img" style="background-image: url('https://images.unsplash.com/photo-1519710164239-da123dc03ef4?auto=format&fit=crop&w=900&q=80');"></div>
+          <div class="product-info">
+            <h3>طاولة خشبية جانبية</h3>
+            <p>قطعة أنيقة تناسب غرفة المعيشة أو غرفة النوم.</p>
+            <div class="price">149 ر.س</div>
+            <button class="add-btn">أضف للسلة</button>
+          </div>
+        </div>
+
+        <div class="product-card">
+          <div class="product-img" style="background-image: url('https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=900&q=80');"></div>
+          <div class="product-info">
+            <h3>مزهرية ديكور</h3>
+            <p>لمسة ناعمة تضيف جمالًا للطاولات والزوايا.</p>
+            <div class="price">79 ر.س</div>
+            <button class="add-btn">أضف للسلة</button>
+          </div>
+        </div>
+
+        <div class="product-card">
+          <div class="product-img" style="background-image: url('https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=900&q=80');"></div>
+          <div class="product-info">
+            <h3>مصباح منزلي فاخر</h3>
+            <p>إضاءة هادئة تمنح المكان شعورًا مريحًا.</p>
+            <div class="price">119 ر.س</div>
+            <button class="add-btn">أضف للسلة</button>
+          </div>
+        </div>
+
+        <div class="product-card">
+          <div class="product-img" style="background-image: url('https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=900&q=80');"></div>
+          <div class="product-info">
+            <h3>وسائد ديكور بيج</h3>
+            <p>ألوان هادئة وخامة ناعمة تناسب الجلسات الراقية.</p>
+            <div class="price">59 ر.س</div>
+            <button class="add-btn">أضف للسلة</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="about">
+        <div class="about-text">
+          <h2>عن المنزل الراقي</h2>
+          <p>
+            متجر المنزل الراقي صُمم ليكون وجهتك الأولى لاختيار منتجات منزلية
+            تجمع بين الأناقة والبساطة والعملية.
+          </p>
+          <p>
+            اعتمدنا في التصميم على الألوان الخشبية، والدرجات الغامقة المتدرجة،
+            والبيج الهادئ لإظهار هوية فاخرة ومريحة.
+          </p>
+          <a href="#products" class="btn btn-primary">شاهدي المنتجات</a>
+        </div>
+
+        <div class="about-image"></div>
+      </div>
+    </section>
+
+    <section class="section" id="offers">
+      <div class="newsletter">
+        <h2>اشتركي في عروض المنزل الراقي</h2>
+        <p>احصلي على آخر المنتجات والعروض الخاصة مباشرة على بريدك.</p>
+
+        <form class="newsletter-form" id="newsletterForm">
+          <input type="email" id="emailInput" placeholder="اكتبي بريدك الإلكتروني" required>
+          <button type="submit">اشتراك</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <div id="footer"></div>
+
+  <script>
+    function runScripts(container) {
+      const scripts = container.querySelectorAll("script");
+
+      scripts.forEach(function (oldScript) {
+        const newScript = document.createElement("script");
+
+        Array.from(oldScript.attributes).forEach(function (attr) {
+          newScript.setAttribute(attr.name, attr.value);
+        });
+
+        if (!oldScript.src) {
+          newScript.textContent = oldScript.textContent;
+        }
+
+        document.body.appendChild(newScript);
+        oldScript.remove();
+      });
+    }
+
+    async function loadTemplate(id, file) {
+      try {
+        const response = await fetch(file);
+
+        if (!response.ok) {
+          console.log("لم يتم العثور على الملف:", file);
+          return;
+        }
+
+        const content = await response.text();
+        const container = document.getElementById(id);
+
+        if (!container) {
+          console.log("العنصر غير موجود:", id);
+          return;
+        }
+
+        container.innerHTML = content;
+        runScripts(container);
+
+      } catch (error) {
+        console.log("افتحي الصفحة باستخدام Live Server حتى تعمل ملفات الهيدر والفوتر.");
+      }
+    }
+
+    document.addEventListener("DOMContentLoaded", function () {
+      loadTemplate("header", "header.html");
+      loadTemplate("footer", "footer.html");
+
+      const newsletterForm = document.getElementById("newsletterForm");
+      const emailInput = document.getElementById("emailInput");
+
+      if (newsletterForm && emailInput) {
+        newsletterForm.addEventListener("submit", function (event) {
+          event.preventDefault();
+
+          const email = emailInput.value.trim();
+          const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+          if (!emailPattern.test(email)) {
+            alert("من فضلك أدخلي بريدًا إلكترونيًا صحيحًا.");
+            return;
+          }
+
+          alert("تم الاشتراك بنجاح في عروض المنزل الراقي.");
+          newsletterForm.reset();
+        });
+      }
+    });
+  </script>
+
+</body>
+</html>
